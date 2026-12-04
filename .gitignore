@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 환경변수·로컬 DB (비밀값과 개인 기록은 저장소에 올리지 않음)
+.env
+*.db
+*.db-journal
+
+# Node / 빌드 결과
+node_modules/
+dist/
+out/
+
+# 에디터
+.vscode/
+.idea/
+
+# Capacitor가 빌드 때 복사해 넣는 웹 파일 (frontend/dist에서 다시 만들어짐)
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+frontend/android/capacitor-cordova-android-plugins/
+
+# 빌드한 설치 파일은 builds/에 두되 저장소에는 올리지 않음
+builds/
