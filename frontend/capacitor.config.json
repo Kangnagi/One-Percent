@@ -1,0 +1,8 @@
+{
+  "appId": "com.kch.harulog",
+  "appName": "하루 기록",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}
