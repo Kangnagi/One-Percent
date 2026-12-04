@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.routers import auth, entries
 
-app = FastAPI(title="하루 기록 API", version="0.1.0")
+app = FastAPI(title="원퍼센트 API", version="0.1.0")
 
 # 앱 화면(Capacitor: https://localhost, Electron, 개발 서버 등)에서 API를 부를 수 있게 허용.
 # 인증은 쿠키가 아니라 Authorization 헤더라서 allow_credentials는 필요 없다.

@@ -1,7 +1,7 @@
-// 하루 기록 Windows 앱: frontend 빌드 결과(dist)를 Electron 창에 띄운다.
+// 원퍼센트 Windows 앱: frontend 빌드 결과(dist)를 Electron 창에 띄운다.
 //   npm.cmd start      화면을 빌드하고 창 띄우기
 //   npm.cmd run dev    개발 서버(http://localhost:5173, npm run dev)를 창에 띄우기 (고치면 바로 반영)
-//   npm.cmd run dist   설치 파일 만들기 → dist\HaruLog-Setup-<버전>.exe (요청할 때만)
+//   npm.cmd run dist   설치 파일 만들기 → dist\OnePercent-Setup-<버전>.exe (요청할 때만)
 const { app, BrowserWindow, Menu, shell, screen } = require('electron')
 const fs = require('fs')
 const path = require('path')
@@ -13,10 +13,10 @@ const DEV_URL = 'http://localhost:5173'
 const WEB_DIR = app.isPackaged ? path.join(process.resourcesPath, 'web') : path.join(__dirname, '..', 'frontend', 'dist')
 const ICON = app.isPackaged ? path.join(process.resourcesPath, 'icon.png') : path.join(__dirname, '..', 'assets', 'icon.png')
 
-// 점검용: HARU_USER_DATA 환경변수가 있으면 그 폴더에 저장 (실제 로그인 정보와 섞이지 않게)
-if (process.env.HARU_USER_DATA) app.setPath('userData', process.env.HARU_USER_DATA)
+// 점검용: ONEPERCENT_USER_DATA 환경변수가 있으면 그 폴더에 저장 (실제 로그인 정보와 섞이지 않게)
+if (process.env.ONEPERCENT_USER_DATA) app.setPath('userData', process.env.ONEPERCENT_USER_DATA)
 
-// 창 위치·크기 기억 (%APPDATA%\하루 기록\window-state.json)
+// 창 위치·크기 기억 (%APPDATA%\원퍼센트\window-state.json)
 const STATE_FILE = path.join(app.getPath('userData'), 'window-state.json')
 const DEFAULT_BOUNDS = { width: 520, height: 860 }
 
@@ -47,7 +47,7 @@ function createWindow() {
     ...loadBounds(),
     minWidth: 360,
     minHeight: 560,
-    title: '하루 기록',
+    title: '원퍼센트',
     icon: ICON,
     backgroundColor: '#f7f4ee',
     show: false,
@@ -114,7 +114,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     // 나중에 Windows 알림(자기 전 기록 알림)을 띄우려면 필요
-    app.setAppUserModelId(app.isPackaged ? 'com.kch.harulog' : process.execPath)
+    app.setAppUserModelId(app.isPackaged ? 'com.kch.onepercent' : process.execPath)
     Menu.setApplicationMenu(null)
     createWindow()
   })

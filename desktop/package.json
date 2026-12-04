@@ -1,8 +1,8 @@
 {
-  "name": "haru-log-desktop",
-  "productName": "하루 기록",
+  "name": "one-percent-desktop",
+  "productName": "원퍼센트",
   "version": "0.1.0",
-  "description": "하루 기록 Windows 앱 (frontend 화면을 Electron 창에 띄움)",
+  "description": "원퍼센트 Windows 앱 (frontend 화면을 Electron 창에 띄움)",
   "main": "main.js",
   "scripts": {
     "start": "npm --prefix ../frontend run build && electron .",
@@ -10,8 +10,8 @@
     "dist": "npm --prefix ../frontend run build && electron-builder --win nsis"
   },
   "build": {
-    "appId": "com.kch.harulog",
-    "productName": "하루 기록",
+    "appId": "com.kch.onepercent",
+    "productName": "원퍼센트",
     "directories": {
       "output": "dist"
     },
@@ -39,8 +39,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "하루 기록",
-      "artifactName": "HaruLog-Setup-${version}.exe",
+      "shortcutName": "원퍼센트",
+      "artifactName": "OnePercent-Setup-${version}.exe",
       "deleteAppDataOnUninstall": false
     }
   },

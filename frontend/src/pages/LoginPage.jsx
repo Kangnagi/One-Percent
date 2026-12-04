@@ -42,8 +42,8 @@ export default function LoginPage() {
   return (
     <div className="login">
       <div className="login-card">
-        <h1 className="brand">하루 기록</h1>
-        <p className="muted">오늘 하루와 나를 위해 한 일을 남겨요.</p>
+        <h1 className="brand">원퍼센트</h1>
+        <p className="muted">매일 1%씩, 오늘 하루와 나를 위해 한 일을 남겨요.</p>
 
         <form onSubmit={submit} className="stack">
           <label className="field">

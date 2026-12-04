@@ -1,6 +1,6 @@
 {
-  "appId": "com.kch.harulog",
-  "appName": "하루 기록",
+  "appId": "com.kch.onepercent",
+  "appName": "원퍼센트",
   "webDir": "dist",
   "android": {
     "allowMixedContent": true

@@ -23,7 +23,7 @@ export default function ActivityRow({ row, onChange, onRemove, focusField }) {
         <input
           ref={refs.category}
           className="cat"
-          list="haru-categories"
+          list="op-categories"
           placeholder="카테고리"
           maxLength={50}
           value={row.category}
@@ -41,7 +41,7 @@ export default function ActivityRow({ row, onChange, onRemove, focusField }) {
         />
         <input
           className="unit"
-          list="haru-units"
+          list="op-units"
           placeholder="단위"
           maxLength={20}
           value={row.unit}

@@ -6,8 +6,9 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-LABEL = "하루"            # 아이콘 종이 위 글자
-APP_NAME = "하루 기록"    # 스플래시 아래 이름
+LABEL = "1%"             # 아이콘 종이 위 글자
+LABEL_SIZE = 140         # 글자 크기 (512 기준, 글자가 길면 줄인다. 예: "하루"는 112)
+APP_NAME = "원퍼센트"     # 스플래시 아래 이름
 GREEN = "#3f7d5c"        # 앱 강조색 (styles.css --accent)
 PAGE = "#fffdf9"         # 종이 색
 LINE = "#cfe5d6"         # 종이 위 밑줄
@@ -39,9 +40,9 @@ def icon(size, bg=None):
     R = lambda x, y, w, h: (off + x * k, off + y * k, off + (x + w) * k, off + (y + h) * k)
     # 종이
     d.rounded_rectangle(R(120, 104, 272, 304), radius=40 * k, fill=PAGE)
-    # 글자 "하루"
-    font = ImageFont.truetype(FONT, round(112 * k))
-    d.text((off + 256 * k, off + 262 * k), LABEL, font=font, fill=GREEN, anchor="mm")
+    # 글자 (LABEL)
+    font = ImageFont.truetype(FONT, round(LABEL_SIZE * k))
+    d.text((off + 256 * k, off + 250 * k), LABEL, font=font, fill=GREEN, anchor="mm")
     # 밑줄 두 개 (기록하는 공책 느낌)
     d.rounded_rectangle(R(172, 330, 168, 16), radius=8 * k, fill=LINE)
     d.rounded_rectangle(R(172, 362, 112, 16), radius=8 * k, fill=LINE)

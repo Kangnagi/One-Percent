@@ -13,6 +13,6 @@ export const useAuth = create(
       logout: () => set({ token: null, user: null }),
       setServerUrl: (url) => set({ serverUrl: url.trim().replace(/\/+$/, '') }),
     }),
-    { name: 'haru-auth' },
+    { name: 'onepercent-auth' },
   ),
 )

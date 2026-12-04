@@ -1,4 +1,4 @@
-package com.kch.harulog;
+package com.kch.onepercent;
 
 import com.getcapacitor.BridgeActivity;
 

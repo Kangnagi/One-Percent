@@ -38,7 +38,7 @@ function toPayload(form) {
 
 // ---------- 임시 저장 ----------
 // 저장 버튼을 누르기 전에 앱이 꺼져도 작성 중인 내용이 남도록 기기에 임시로 보관한다.
-const draftKey = (uid, date) => `haru-draft:${uid}:${date}`
+const draftKey = (uid, date) => `onepercent-draft:${uid}:${date}`
 function readDraft(uid, date) {
   try {
     const d = JSON.parse(localStorage.getItem(draftKey(uid, date)))
@@ -298,10 +298,10 @@ export default function EntryPage() {
                 </button>
               )}
             </div>
-            <datalist id="haru-categories">
+            <datalist id="op-categories">
               {categoryNames.map((c) => <option key={c} value={c} />)}
             </datalist>
-            <datalist id="haru-units">
+            <datalist id="op-units">
               {unitNames.map((u) => <option key={u} value={u} />)}
             </datalist>
           </section>

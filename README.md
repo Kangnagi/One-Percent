@@ -1,6 +1,7 @@
-# 하루 기록 (haru-log)
+# 원퍼센트 (one-percent)
 
-하루 일기 + 그날 자기개발 한 일을 기록하는 개인용 앱.
+**매일 1%씩.** 하루 일기 + 그날 자기개발 한 일을 기록하는 개인용 앱.
+(매일 1%씩 나아지면 1년 뒤 1.01³⁶⁵ ≈ 37.8배)
 2027-01-01부터 매일 쓰는 것이 목표 (MVP는 2026년 12월 안에 완성).
 
 - **휴대폰**: 안드로이드 앱(APK, Capacitor)
@@ -10,15 +11,15 @@
 ## 구조
 
 ```
-haru-log/
+one-percent/
 ├─ backend/     FastAPI + SQLAlchemy + Alembic + JWT, DB는 SQLite (PostgreSQL 전환 가능)
 ├─ frontend/    React 18 + Vite + Zustand + React Router(HashRouter)
-│  ├─ capacitor.config.json   앱 ID com.kch.harulog, 이름 "하루 기록", webDir=dist
+│  ├─ capacitor.config.json   앱 ID com.kch.onepercent, 이름 "원퍼센트", webDir=dist
 │  └─ android/                Capacitor 8 안드로이드 프로젝트
 ├─ desktop/     Electron 45 (main.js 하나, frontend/dist를 창에 띄움)
 ├─ tools/make_icons.py        앱 아이콘·스플래시 생성 (Pillow)
 ├─ assets/icon.png            아이콘 원본 512px
-└─ builds/      HaruLog.apk, HaruLog-Setup.exe (git에 올리지 않음)
+└─ builds/      OnePercent.apk, OnePercent-Setup.exe (git에 올리지 않음)
 ```
 
 ## 백엔드 로컬 실행
@@ -30,7 +31,7 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env        # 필요하면 .env 값 수정
-.\.venv\Scripts\alembic.exe upgrade head   # DB 테이블 생성 (haru.db)
+.\.venv\Scripts\alembic.exe upgrade head   # DB 테이블 생성 (onepercent.db)
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -45,7 +46,7 @@ Copy-Item .env.example .env        # 필요하면 .env 값 수정
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-테스트는 매번 임시 DB를 새로 만들어 쓰므로 `haru.db`에는 영향이 없다.
+테스트는 매번 임시 DB를 새로 만들어 쓰므로 `onepercent.db`에는 영향이 없다.
 
 ### DB 구조를 바꿀 때 (Alembic)
 
@@ -112,7 +113,7 @@ APK 만들기 (요청할 때만):
 cd android
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat assembleDebug --no-daemon
-# 결과: android\app\build\outputs\apk\debug\app-debug.apk → builds\HaruLog.apk 로 복사
+# 결과: android\app\build\outputs\apk\debug\app-debug.apk → builds\OnePercent.apk 로 복사
 ```
 
 - 새 버전을 낼 때 `frontend/package.json`의 `version`(앱 화면 캘린더 아래에 표시)과
@@ -137,14 +138,14 @@ npm.cmd run dev          # frontend 개발 서버(npm run dev)를 창에 띄우�
 - `npm install` 뒤 `node_modules\electron\dist\electron.exe`가 없으면 `node node_modules\electron\install.js`로 내려받는다
   (2026-12-04 설치 때 실제로 빠져 있었음)
 - 서버 주소: 빌드 때 `VITE_API_URL`이 없으면 **같은 PC의 `http://localhost:8000`**을 쓴다. 로그인 화면 "서버 설정"에서 바꿀 수 있다
-- 창 위치·크기를 기억한다 (`%APPDATA%\하루 기록\window-state.json`), 두 번 실행하면 열린 창이 앞으로 나온다
+- 창 위치·크기를 기억한다 (`%APPDATA%\원퍼센트\window-state.json`), 두 번 실행하면 열린 창이 앞으로 나온다
 - 메뉴는 숨김. `F5`/`Ctrl+R` 새로고침, `Ctrl+Shift+I` 개발자 도구, `Ctrl+S` 저장
 - 화면 코드는 Node 기능을 쓸 수 없게 막아 둠(`contextIsolation`·`sandbox`). 바깥 링크는 기본 브라우저로 열린다
 
 설치 파일 만들기 (요청할 때만):
 
 ```powershell
-npm.cmd run dist         # → desktop\dist\HaruLog-Setup-<버전>.exe, builds\로 복사해서 전달
+npm.cmd run dist         # → desktop\dist\OnePercent-Setup-<버전>.exe, builds\로 복사해서 전달
 ```
 
 - 새 버전은 `desktop/package.json`의 `version`도 `frontend/package.json`과 같이 올린다
@@ -152,7 +153,7 @@ npm.cmd run dist         # → desktop\dist\HaruLog-Setup-<버전>.exe, builds\�
 
 ### Claude 미리보기용 설정
 
-`C:\dev\.claude\launch.json`의 `haru-backend` / `haru-frontend`.
+`C:\dev\.claude\launch.json`의 `onepercent-backend` / `onepercent-frontend`.
 백엔드는 실제 기록과 섞이지 않게 별도 DB `backend/dev-preview.db`를 쓴다 (확인용 계정 `dev@example.com` / `devpass1234`).
 
 ## API 요약
