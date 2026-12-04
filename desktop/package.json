@@ -1,0 +1,54 @@
+{
+  "name": "haru-log-desktop",
+  "productName": "하루 기록",
+  "version": "0.1.0",
+  "description": "하루 기록 Windows 앱 (frontend 화면을 Electron 창에 띄움)",
+  "main": "main.js",
+  "scripts": {
+    "start": "npm --prefix ../frontend run build && electron .",
+    "dev": "electron . --dev",
+    "dist": "npm --prefix ../frontend run build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.kch.harulog",
+    "productName": "하루 기록",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "web"
+      },
+      {
+        "from": "../assets/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "../assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "하루 기록",
+      "artifactName": "HaruLog-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "author": "Kangnagi",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
